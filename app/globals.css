@@ -147,6 +147,16 @@ html {
   backdrop-filter: blur(12px);
 }
 
+.backdrop-blur-lg {
+  backdrop-filter: blur(16px);
+}
+
+/* Ensure header fills viewport without gaps */
+header {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
 /* Added custom animations for the footer text */
 @keyframes letterBounce {
   0%,

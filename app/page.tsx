@@ -2,6 +2,11 @@
 
 import { useState, useEffect } from "react"
 import { ProjectModal } from "@/components/project-modal"
+import { PlaneLanding } from 'lucide-react';
+
+
+
+
 
 export default function HomePage() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -30,7 +35,7 @@ export default function HomePage() {
     }
   ]
 
-  const handleProjectClick = (project) => {
+  const handleProjectClick = (project: any) => {
     setSelectedProject(project)
     setIsModalOpen(true)
   }
@@ -42,25 +47,27 @@ export default function HomePage() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
+      const scrollY = window.scrollY
+      setIsScrolled(scrollY > 20)
     }
 
-    window.addEventListener("scroll", handleScroll)
+    // Use passive listener for better performance
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
   return (
     <div className="min-h-screen bg-gray-100">
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
           isScrolled ? "px-4 py-4" : "px-0 py-0"
         }`}
       >
         <div
-          className={`transition-all duration-500 ease-in-out ${
+          className={`transition-all duration-300 ease-out ${
             isScrolled
-              ? "max-w-2xl mx-auto bg-white/90 backdrop-blur-md rounded-full px-6 py-3 shadow-lg"
-              : "w-full bg-black/80 backdrop-blur-md px-8 py-4"
+              ? "max-w-2xl mx-auto bg-white/95 backdrop-blur-lg rounded-full px-6 py-3 shadow-xl"
+              : "w-full bg-black/90 backdrop-blur-lg px-8 py-4"
           }`}
         >
           <div className="flex items-center justify-between">
@@ -73,7 +80,7 @@ export default function HomePage() {
             </div>
 
             <nav
-              className={`flex items-center transition-all duration-500 ${
+              className={`flex items-center transition-all duration-300 ease-out ${
                 isScrolled ? "space-x-4 text-sm" : "space-x-8 text-base"
               }`}
             >
@@ -83,7 +90,7 @@ export default function HomePage() {
                   isScrolled ? "text-black" : "text-white"
                 }`}
               >
-                Main
+                <PlaneLanding />
               </a>
               <a
                 href="#projects"
@@ -93,14 +100,7 @@ export default function HomePage() {
               >
                 Projects
               </a>
-              <a
-                href="#"
-                className={`transition-colors duration-300 hover:opacity-70 ${
-                  isScrolled ? "text-black" : "text-white"
-                }`}
-              >
-                Posts
-              </a>
+              
             </nav>
           </div>
         </div>
