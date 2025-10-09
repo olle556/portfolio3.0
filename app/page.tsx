@@ -1,10 +1,44 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Search } from "lucide-react"
+import { ProjectModal } from "@/components/project-modal"
 
 export default function HomePage() {
   const [isScrolled, setIsScrolled] = useState(false)
+  const [selectedProject, setSelectedProject] = useState(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
+  const projects = [
+    {
+      id: 'contentpulse',
+      title: 'ContentPulse',
+      description: 'An AI-powered content automation platform created by me and my co-founder Jesper Mollbrant. ContentPulse helps businesses automate their content strategy by generating, scheduling, and managing content with powerful AI tools. Features include brand identity integration, smart scheduling, and content source monitoring.',
+      images: [
+        'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-xq0dTosLNiDzE9Kwx0yX5vcgz1Gec1.png',
+        'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-UNLuFPbi7C7WWQf05Cj8z666N8pOJV.png'
+      ],
+      link: 'https://www.contentpulse.app/'
+    },
+    {
+      id: 'portfolio',
+      title: 'This Website',
+      description: 'A modern portfolio website built with Next.js, TailwindCSS and Firestore. Features responsive design, smooth animations, and a clean minimalist aesthetic that showcases my work and projects.',
+      images: [
+        'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image.png-PfyHQ3d0omB1DcoT9evM8hEx860i16.jpeg'
+      ],
+      link: '#'
+    }
+  ]
+
+  const handleProjectClick = (project) => {
+    setSelectedProject(project)
+    setIsModalOpen(true)
+  }
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false)
+    setSelectedProject(null)
+  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,7 +69,7 @@ export default function HomePage() {
                 isScrolled ? "text-black text-sm" : "text-white text-base"
               }`}
             >
-              COLORS AND THE KIDS
+              OLLE EVERTSSON
             </div>
 
             <nav
@@ -49,7 +83,15 @@ export default function HomePage() {
                   isScrolled ? "text-black" : "text-white"
                 }`}
               >
-                Work
+                Main
+              </a>
+              <a
+                href="#projects"
+                className={`transition-colors duration-300 hover:opacity-70 ${
+                  isScrolled ? "text-black" : "text-white"
+                }`}
+              >
+                Projects
               </a>
               <a
                 href="#"
@@ -57,43 +99,8 @@ export default function HomePage() {
                   isScrolled ? "text-black" : "text-white"
                 }`}
               >
-                Index
+                Posts
               </a>
-              <a
-                href="#"
-                className={`transition-colors duration-300 hover:opacity-70 ${
-                  isScrolled ? "text-black" : "text-white"
-                }`}
-              >
-                Blog
-              </a>
-              <a
-                href="#"
-                className={`transition-colors duration-300 hover:opacity-70 ${
-                  isScrolled ? "text-black" : "text-white"
-                }`}
-              >
-                Process
-              </a>
-              <a
-                href="#"
-                className={`transition-colors duration-300 hover:opacity-70 ${
-                  isScrolled ? "text-black" : "text-white"
-                }`}
-              >
-                Shop
-              </a>
-              <a
-                href="#"
-                className={`transition-colors duration-300 hover:opacity-70 ${
-                  isScrolled ? "text-black" : "text-white"
-                }`}
-              >
-                Info
-              </a>
-              <Search
-                className={`w-5 h-5 transition-colors duration-300 ${isScrolled ? "text-black" : "text-white"}`}
-              />
             </nav>
           </div>
         </div>
@@ -102,159 +109,143 @@ export default function HomePage() {
       <main className="pt-20">
         {/* Hero Section */}
         <section className="min-h-screen flex items-center justify-center">
-          <h1 className="text-8xl font-light text-black tracking-wider">Fussel</h1>
+          <h1 className="text-8xl font-light text-black tracking-wider">Olle Evertsson</h1>
+        </section>
+
+        {/* About Me Section */}
+        <section className="px-8 py-20">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-4xl font-light text-gray-900 mb-8">About Me</h2>
+            <div className="space-y-4 text-lg text-gray-600">
+              <p><strong>Olle Evertsson</strong></p>
+              <p>Sweden</p>
+              <p>Content Creator / Coder</p>
+              <p>Tech Enthusiast</p>
+              <p className="mt-8 text-xl">I make videos on youtube/tiktok about AI, coding and tech in general</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Education Section */}
+        <section className="px-8 py-20 bg-gray-50">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-light text-gray-900 mb-8">Education</h2>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {/* Chalmers MSc */}
+              <div className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300">
+                <div className="w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center mb-6">
+                  <div className="text-2xl font-bold text-gray-600">C</div>
+                </div>
+                <h3 className="text-xl font-medium text-gray-900 mb-2">MSc in Entrepreneurship and Business Design</h3>
+                <p className="text-gray-600 font-medium mb-2">Chalmers University of Technology</p>
+                <p className="text-gray-500">2023 - Ongoing</p>
+              </div>
+
+              {/* Chalmers Bachelor */}
+              <div className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300">
+                <div className="w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center mb-6">
+                  <div className="text-2xl font-bold text-gray-600">C</div>
+                </div>
+                <h3 className="text-xl font-medium text-gray-900 mb-2">Bachelor's in Design and Product Development</h3>
+                <p className="text-gray-600 font-medium mb-2">Chalmers University of Technology</p>
+                <p className="text-gray-500">2019 - 2022</p>
+              </div>
+
+              {/* Berkeley Certificate */}
+              <div className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300">
+                <div className="w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center mb-6">
+                  <div className="text-2xl font-bold text-gray-600">B</div>
+                </div>
+                <h3 className="text-xl font-medium text-gray-900 mb-2">ICM Certificate Program 2024</h3>
+                <p className="text-gray-600 font-medium mb-2">University of California, Berkeley</p>
+                <p className="text-gray-500">Strategic Innovation Management in the Knowledge Economy</p>
+                <p className="text-gray-400 text-sm mt-2">2024</p>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* Project Grid */}
-        <section className="px-8 py-20">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Pioneer Project */}
-            <div className="group cursor-pointer">
-              <div className="relative overflow-hidden rounded-2xl aspect-square bg-black">
-                <img
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-xq0dTosLNiDzE9Kwx0yX5vcgz1Gec1.png"
-                  alt="Pioneer project"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-purple-600/0 group-hover:bg-purple-600/80 transition-all duration-500 flex items-center justify-center">
-                  <span className="text-white text-4xl font-light opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    Pioneer
-                  </span>
+        <section id="projects" className="px-8 py-20">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-4xl font-light text-gray-900 mb-12 text-center">Projects</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {projects.map((project) => (
+                <div 
+                  key={project.id}
+                  className="group cursor-pointer"
+                  onClick={() => handleProjectClick(project)}
+                >
+                  <div className="relative overflow-hidden rounded-2xl aspect-square bg-black">
+                    <img
+                      src={project.images[0]}
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/80 transition-all duration-500 flex items-center justify-center">
+                      <span className="text-white text-4xl font-light opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        {project.title}
+                      </span>
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-light mt-4 text-gray-600">{project.title}</h3>
                 </div>
-              </div>
-              <h3 className="text-xl font-light mt-4 text-gray-600">Pioneer</h3>
-            </div>
-
-            {/* Fussel Project */}
-            <div className="group cursor-pointer">
-              <div className="relative overflow-hidden rounded-2xl aspect-square">
-                <img
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-UNLuFPbi7C7WWQf05Cj8z666N8pOJV.png"
-                  alt="Fussel project"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-purple-600/0 group-hover:bg-purple-600/80 transition-all duration-500 flex items-center justify-center">
-                  <span className="text-white text-4xl font-light opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    Fussel
-                  </span>
-                </div>
-              </div>
-              <h3 className="text-xl font-light mt-4 text-gray-600">Fussel</h3>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Abstract Art Section */}
-        <section className="px-8 py-20">
-          <div className="max-w-4xl mx-auto">
-            <div className="relative overflow-hidden rounded-2xl aspect-video">
-              <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image.png-PfyHQ3d0omB1DcoT9evM8hEx860i16.jpeg"
-                alt="Abstract art composition"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-white text-9xl font-light tracking-[0.5em] opacity-80">CATK</div>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
+
+      {/* Project Modal */}
+      <ProjectModal 
+        project={selectedProject} 
+        isOpen={isModalOpen} 
+        onClose={handleCloseModal} 
+      />
 
       <footer className="bg-blue-600 text-white px-8 py-16">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-16">
-            {/* Brand and Newsletter */}
-            <div className="md:col-span-2">
-              <h2 className="text-2xl font-light mb-2">COLORS AND THE KIDS</h2>
-              <p className="text-sm mb-8 opacity-90">© 2008–2025</p>
-
-              <div className="flex gap-4 mb-4">
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="flex-1 px-4 py-3 rounded-lg bg-transparent border border-white/30 text-white placeholder-white/70 focus:outline-none focus:border-white/60"
-                />
-                <button className="px-6 py-3 bg-white text-blue-600 rounded-lg font-medium hover:bg-gray-100 transition-colors">
-                  Subscribe
-                </button>
-              </div>
-
-              <label className="flex items-center gap-2 text-sm opacity-90">
-                <input type="checkbox" className="rounded" />I agree to CATK's terms
-              </label>
-            </div>
-
-            {/* Contact Info */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            {/* Brand and Contact */}
             <div>
-              <div className="mb-6">
-                <p className="font-medium">Schönhauser Allee 163</p>
-                <p>10435 Berlin</p>
-                <p>Germany</p>
+              <h2 className="text-2xl font-light mb-2">OLLE EVERTSSON</h2>
+              <p className="text-sm mb-8 opacity-90">© 2025 All Rights Reserved</p>
+              <div className="space-y-2">
+                <p className="font-medium">Content Creator / Coder</p>
+                <p className="font-medium">Tech Enthusiast</p>
+                <p className="font-medium">Sweden</p>
               </div>
-              <p className="font-medium">+49 30 54 73 42 50</p>
             </div>
 
-            {/* Links */}
-            <div className="grid grid-cols-2 gap-8">
-              <div>
-                <ul className="space-y-2">
-                  <li>
-                    <a href="#" className="hover:opacity-70 transition-opacity">
-                      Process
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" className="hover:opacity-70 transition-opacity">
-                      Info
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" className="hover:opacity-70 transition-opacity">
-                      Jobs
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" className="hover:opacity-70 transition-opacity">
-                      Legal Notice
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" className="hover:opacity-70 transition-opacity">
-                      Privacy Policy
-                    </a>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <ul className="space-y-2">
-                  <li>
-                    <a href="#" className="hover:opacity-70 transition-opacity">
-                      Instagram
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" className="hover:opacity-70 transition-opacity">
-                      SoundCloud
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" className="hover:opacity-70 transition-opacity">
-                      Spotify
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" className="hover:opacity-70 transition-opacity">
-                      Apple Music
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" className="hover:opacity-70 transition-opacity">
-                      LinkedIn
-                    </a>
-                  </li>
-                </ul>
-              </div>
+            {/* Social Links */}
+            <div>
+              <h3 className="text-lg font-medium mb-4">Contact / Socials</h3>
+              <ul className="space-y-2">
+                <li>
+                  <a href="mailto:olle@example.com" className="hover:opacity-70 transition-opacity">
+                    Email
+                  </a>
+                </li>
+                <li>
+                  <a href="https://youtube.com/@olleevertsson" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">
+                    YouTube
+                  </a>
+                </li>
+                <li>
+                  <a href="https://twitter.com/olleevertsson" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">
+                    Twitter
+                  </a>
+                </li>
+                <li>
+                  <a href="https://linkedin.com/in/olleevertsson" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">
+                    LinkedIn
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
 
@@ -262,55 +253,44 @@ export default function HomePage() {
             <div className="text-center">
               <div className="text-6xl md:text-8xl font-light tracking-[0.2em] animate-pulse">
                 <span className="inline-block animate-bounce" style={{ animationDelay: "0s" }}>
-                  C
+                  O
                 </span>
                 <span className="inline-block animate-bounce" style={{ animationDelay: "0.1s" }}>
-                  O
+                  L
                 </span>
                 <span className="inline-block animate-bounce" style={{ animationDelay: "0.2s" }}>
                   L
                 </span>
                 <span className="inline-block animate-bounce" style={{ animationDelay: "0.3s" }}>
-                  O
-                </span>
-                <span className="inline-block animate-bounce" style={{ animationDelay: "0.4s" }}>
-                  R
-                </span>
-                <span className="inline-block animate-bounce" style={{ animationDelay: "0.5s" }}>
-                  S
-                </span>
-                <span className="inline-block mx-4"></span>
-                <span className="inline-block animate-bounce" style={{ animationDelay: "0.6s" }}>
-                  A
-                </span>
-                <span className="inline-block animate-bounce" style={{ animationDelay: "0.7s" }}>
-                  N
-                </span>
-                <span className="inline-block animate-bounce" style={{ animationDelay: "0.8s" }}>
-                  D
-                </span>
-                <span className="inline-block mx-4"></span>
-                <span className="inline-block animate-bounce" style={{ animationDelay: "0.9s" }}>
-                  T
-                </span>
-                <span className="inline-block animate-bounce" style={{ animationDelay: "1s" }}>
-                  H
-                </span>
-                <span className="inline-block animate-bounce" style={{ animationDelay: "1.1s" }}>
                   E
                 </span>
                 <span className="inline-block mx-4"></span>
-                <span className="inline-block animate-bounce" style={{ animationDelay: "1.2s" }}>
-                  K
+                <span className="inline-block animate-bounce" style={{ animationDelay: "0.4s" }}>
+                  E
                 </span>
-                <span className="inline-block animate-bounce" style={{ animationDelay: "1.3s" }}>
-                  I
+                <span className="inline-block animate-bounce" style={{ animationDelay: "0.5s" }}>
+                  V
                 </span>
-                <span className="inline-block animate-bounce" style={{ animationDelay: "1.4s" }}>
-                  D
+                <span className="inline-block animate-bounce" style={{ animationDelay: "0.6s" }}>
+                  E
                 </span>
-                <span className="inline-block animate-bounce" style={{ animationDelay: "1.5s" }}>
+                <span className="inline-block animate-bounce" style={{ animationDelay: "0.7s" }}>
+                  R
+                </span>
+                <span className="inline-block animate-bounce" style={{ animationDelay: "0.8s" }}>
+                  T
+                </span>
+                <span className="inline-block animate-bounce" style={{ animationDelay: "0.9s" }}>
                   S
+                </span>
+                <span className="inline-block animate-bounce" style={{ animationDelay: "1s" }}>
+                  S
+                </span>
+                <span className="inline-block animate-bounce" style={{ animationDelay: "1.1s" }}>
+                  O
+                </span>
+                <span className="inline-block animate-bounce" style={{ animationDelay: "1.2s" }}>
+                  N
                 </span>
               </div>
             </div>
